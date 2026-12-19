@@ -1,0 +1,121 @@
+name: Untitled Project
+options:
+  deploymentTarget:
+    watchOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: TDAZ6329BC
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  WhisperKit:
+    url: https://github.com/argmaxinc/WhisperKit
+    exactVersion: 1.1.1
+targets:
+  MyApp:
+    type: application
+    platform: watchOS
+    info:
+      path: MyApp/Info.plist
+      properties:
+        UIBackgroundModes: [audio]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Nemo talks to the coding model on your Mac over Wi‑Fi.
+        NSBluetoothAlwaysUsageDescription: Nemo reaches the coding model on your Mac over Bluetooth when there's no shared Wi‑Fi.
+    sources:
+      - path: MyApp
+      - path: Shared
+      - path: Browser
+    dependencies:
+      - target: NemoWidgets
+        embed: true
+      - package: WhisperKit
+        product: WhisperKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.parth.nimchat.watch
+        PRODUCT_NAME: MyApp
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Nemo
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Nemo listens to your questions.
+        INFOPLIST_KEY_NSHealthShareUsageDescription: Nemo reads your activity, heart rate and sleep when you ask about them.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Nemo uses your location for weather and nearby places when you ask.
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: Nemo reads your calendar when you ask about your schedule.
+        INFOPLIST_KEY_NSRemindersFullAccessUsageDescription: Nemo reads your reminders when you ask about them.
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKWatchOnly: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: "Entitlements/Untitled Project.entitlements"
+        ENABLE_PREVIEWS: YES
+        TARGETED_DEVICE_FAMILY: "4"
+  WristBrowser:
+    type: application
+    platform: watchOS
+    sources:
+      - path: WristBrowser
+      - path: Browser
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.parth.wristbrowser.watch
+        PRODUCT_NAME: WristBrowser
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Browser
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKWatchOnly: YES
+        TARGETED_DEVICE_FAMILY: "4"
+  NemoWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: NemoWidgets
+      - path: Shared
+    info:
+      path: NemoWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Nemo
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.parth.nimchat.watch.widgets
+        PRODUCT_NAME: NemoWidgets
+        CODE_SIGN_ENTITLEMENTS: Entitlements/NemoWidgets.entitlements
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  NemoUITests:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources:
+      - path: NemoUITests
+    dependencies:
+      - target: MyApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.parth.nimchat.watch.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: MyApp
+        TARGETED_DEVICE_FAMILY: "4"
+schemes:
+  MyApp:
+    build:
+      targets:
+        MyApp: all
+        NemoUITests: [test]
+    test:
+      targets:
+        - NemoUITests
+  WristBrowser:
+    build:
+      targets:
+        WristBrowser: all
